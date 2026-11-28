@@ -239,6 +239,14 @@ description: |-
 
 当站点被 Cloudflare 盾拦截时，可集成 FlareSolverr 实现自动绕过。**核心原则：仅当 `FLARESOLVERR_URL` 环境变量有配置时才启用该逻辑**，否则不应影响原有请求流程。
 
+### 16.4) 本技能变更后自动同步到自己仓库（用户长期规则 2026-11-28）
+
+> **规则：每次修改完本技能目录（SKILL.md / references/ 等），必须自动同步到 `f1161291/OmniBox-Spider-Skills`，不用再问用户。**
+> - 同步脚本：`scripts/sync-to-repo.sh`（clone → tar 覆盖 → commit → 走 js.xiray.cc.cd 隧道 push）。
+> - 用法：`bash /workspace/.dsh/skills/omnibox-spider/scripts/sync-to-repo.sh "sync: <本次改动摘要>"`
+> - 只推自己账号的仓库（`f1161291/...`），**不碰** `Silent1566/...` 原仓库、不提 PR。
+> - 凭据从主仓库 `/workspace/OmniBox-Spider/.git/config` 的 credential.helper 提取，无需用户干预。
+
 ### 16.5) 评估或同步 `OmniBox-Spider-Skills` 镜像仓库时，优先比“实际内容差异”，不要只看时间戳
 
 - `OmniBox-Spider-Skills` 属于 **技能镜像/分发仓库**，不保证永远与当前本地在用技能完全同步。
